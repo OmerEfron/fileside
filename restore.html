@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Allow folder access</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f4efe6;
+        --text: #1c1917;
+        --muted: #6f675e;
+        --accent: #c45c26;
+        --accent-text: #fffaf4;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #161412;
+          --text: #f3ede4;
+          --muted: #a79b8c;
+          --accent: #e08a4f;
+          --accent-text: #1c1917;
+        }
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        font: 13px/1.45 system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+      }
+      main {
+        padding: 22px;
+        max-width: 420px;
+      }
+      h1 {
+        font-size: 17px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 14px;
+        color: var(--muted);
+      }
+      strong {
+        color: var(--text);
+        font-weight: 650;
+      }
+      button {
+        border: 0;
+        background: var(--accent);
+        color: var(--accent-text);
+        border-radius: 10px;
+        min-height: 36px;
+        padding: 8px 14px;
+        font: 13px system-ui, sans-serif;
+        cursor: pointer;
+      }
+      #status {
+        margin-top: 12px;
+      }
+    </style>
+    <script type="module" crossorigin src="./restore.js"></script>
+    <link rel="modulepreload" crossorigin href="./chunks/fs.js">
+  </head>
+  <body>
+    <main>
+      <h1>Allow folder access</h1>
+      <p>
+        Chrome cannot show “Allow on every visit” inside the side panel. This tab can.
+      </p>
+      <p>
+        Click the button, then choose <strong>Allow on every visit</strong> so FileSide
+        keeps access after you close the panel.
+      </p>
+      <button id="allow" type="button">Allow access</button>
+      <p id="status"></p>
+    </main>
+  </body>
+</html>
